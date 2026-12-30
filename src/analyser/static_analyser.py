@@ -171,30 +171,40 @@ class SecurityToolRunner:
                     cmd, capture_output=True, text=True, timeout=30
                 )
 
-                if result.stdout and result.stdout.strip():
-                    try:
-                        safety_data = json.loads(result.stdout)
+                try:
+                    vulnerabilities = self._parse_safety_output(result.stdout)
+                except ValueError as e:
+                    # Never let a scan failure look like a clean result
+                    logger.error(
+                        f"Could not read Safety results for {req_file}: {e}")
+                    continue
 
-                        for vuln in safety_data:
-                            finding = Finding(
-                                tool='safety',
-                                severity='high',  # Most dependency vulns are high
-                                title=f"Vulnerable dependency: {vuln.get('package')}",
-                                description=vuln.get('advisory', ''),
-                                file_path=str(req_file),
-                                line_number=None,
-                                cwe_id=None,
-                                confidence='high',
-                                rule_id=vuln.get('id'),
-                                category='dependency_vulnerability',
-                                educational_note=self._get_educational_note(
-                                    'safety', 'dependency_vuln'),
-                                remediation=f"Update {vuln.get('package')} to version {vuln.get('vulnerable_versions', 'latest')}"
-                            )
-                            findings.append(finding)
-                    except json.JSONDecodeError:
-                        # Safety might return no JSON if no vulnerabilities
-                        pass
+                for vuln in vulnerabilities:
+                    package = vuln.get('package_name')
+                    version = vuln.get('analyzed_version')
+                    cve = vuln.get('CVE')
+                    affected = ', '.join(vuln.get('vulnerable_spec') or [])
+                    finding = Finding(
+                        tool='safety',
+                        # Safety only gives severities to paid accounts
+                        severity='high',
+                        title=(f"Vulnerable dependency: {package} {version}"
+                               + (f" ({cve})" if cve else "")),
+                        description=vuln.get('advisory', ''),
+                        file_path=str(req_file),
+                        line_number=None,
+                        cwe_id=None,
+                        confidence='high',
+                        rule_id=vuln.get('vulnerability_id'),
+                        category='dependency_vulnerability',
+                        educational_note=self._get_educational_note(
+                            'safety', 'dependency_vuln'),
+                        remediation=(
+                            f"Update {package} to the latest version"
+                            + (f" (affected versions: {affected})"
+                               if affected else ""))
+                    )
+                    findings.append(finding)
 
             logger.info(f"Safety analysis completed: {len(findings)} findings")
 
@@ -202,6 +212,23 @@ class SecurityToolRunner:
             logger.error(f"Safety analysis failed: {str(e)}")
 
         return findings
+
+    @staticmethod
+    def _parse_safety_output(output: str) -> List[Dict[str, Any]]:
+        """Return the vulnerabilities from `safety check --json` output.
+
+        Safety prints a deprecation banner before and after the JSON, so the
+        report is read from the first line that starts with a brace.
+
+        Raises ValueError if there is no readable report.
+        """
+        start = 0 if output.startswith('{') else output.find('\n{') + 1
+        if not output[start:].startswith('{'):
+            raise ValueError("no JSON report in Safety output")
+        report, _ = json.JSONDecoder().raw_decode(output[start:])
+        if 'vulnerabilities' not in report:
+            raise ValueError("Safety report has no 'vulnerabilities' section")
+        return report['vulnerabilities']
 
     def run_semgrep(self, target_path: str) -> List[Finding]:
         """Run Semgrep pattern-based security analysis"""
