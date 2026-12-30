@@ -60,7 +60,7 @@ if __name__ == '__main__':
 EOF
             fi
             if [ ! -f "/workspaces/Secure_Architecture_Sandbox_Testing_Environment/samples/unsecure-pwa/requirements.txt" ]; then
-                echo "flask==2.3.3" > "/workspaces/Secure_Architecture_Sandbox_Testing_Environment/samples/unsecure-pwa/requirements.txt"
+                echo "flask" > "/workspaces/Secure_Architecture_Sandbox_Testing_Environment/samples/unsecure-pwa/requirements.txt"
             fi
             ;;
         "vulnerable-flask")
@@ -79,7 +79,7 @@ if __name__ == '__main__':
 EOF
             fi
             if [ ! -f "/workspaces/Secure_Architecture_Sandbox_Testing_Environment/samples/vulnerable-flask-app/requirements.txt" ]; then
-                echo "flask==2.3.3" > "/workspaces/Secure_Architecture_Sandbox_Testing_Environment/samples/vulnerable-flask-app/requirements.txt"
+                echo "flask" > "/workspaces/Secure_Architecture_Sandbox_Testing_Environment/samples/vulnerable-flask-app/requirements.txt"
             fi
             ;;
         "vulnerable-nodejs")

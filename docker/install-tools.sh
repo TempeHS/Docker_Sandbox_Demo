@@ -52,7 +52,7 @@ install_gobuster() {
     fi
 
     log_info "Starting Gobuster installation process"
-    local url="https://github.com/OJ/gobuster/releases/download/v3.6.0/gobuster_Linux_x86_64.tar.gz"
+    local url="https://github.com/OJ/gobuster/releases/latest/download/gobuster_Linux_x86_64.tar.gz"
     
     for attempt in 1 2 3; do
         log_info "Gobuster download attempt $attempt"

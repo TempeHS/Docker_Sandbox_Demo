@@ -542,7 +542,7 @@ Each lesson requires:
 ### Tool Suite
 
 - **Security Analysis**: Bandit, Semgrep, Safety, Nikto, Gobuster, Nmap
-- **Development Environment**: Python 3.11, Flask, VS Code with security
+- **Development Environment**: Python 3.13, Flask, VS Code with security
   extensions
 - **Monitoring Tools**: Network analysis, system call tracing, resource
   monitoring

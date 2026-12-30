@@ -23,15 +23,12 @@
     "express-session": "^1.17.3",
     "sqlite3": "^5.1.6",
     "bcrypt": "^5.1.1",
-    "ejs": "^3.1.9",
-    "child_process": "^1.0.2",
-    "fs": "^0.0.1-security",
-    "path": "^0.12.7"
+    "ejs": "^3.1.9"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=22.0.0"
   }
 }

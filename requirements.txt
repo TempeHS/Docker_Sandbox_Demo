@@ -1,35 +1,36 @@
+# Versions are deliberately unpinned: each image build installs current releases
 # Core development packages
-pytest>=7.0.0
-pytest-cov>=4.0.0
-black>=23.0.0
-flake8>=6.0.0
-mypy>=1.0.0
+pytest
+pytest-cov
+black
+flake8
+mypy
 
 # Security analysis tools
-bandit>=1.7.5
-safety>=2.3.0
-semgrep>=1.0.0
+bandit
+safety
+semgrep
 
 # Web framework and related packages
-flask>=2.3.0
-requests>=2.31.0
-beautifulsoup4>=4.12.0
-jinja2>=3.1.0
+flask
+requests
+beautifulsoup4
+jinja2
 
 # Report generation
 # Note: WeasyPrint requires fonts-noto-color-emoji system package for emoji support
-reportlab>=4.0.0
-markdown>=3.5.0
-weasyprint>=60.0
-pygments>=2.16.0
+reportlab
+markdown
+weasyprint
+pygments
 
 # Data handling
-pyyaml>=6.0
-rich>=13.7.0
+pyyaml
+rich
 
 # Network security tools
-python-nmap>=0.7.1
-scapy>=2.5.0
+python-nmap
+scapy
 
 # Docker integration for testing
-docker>=6.0.0
+docker

@@ -181,7 +181,7 @@ Students will master:
 ## 🛠️ Requirements
 
 **Codespaces (Recommended):** GitHub account + web browser  
-**Local:** Docker, Python 3.8+, Node.js 14+
+**Local:** Docker, Python 3.10+, Node.js 22+
 
 All security tools auto-install in the environment.
 

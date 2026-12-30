@@ -535,7 +535,7 @@ Remember: Your goal is to **facilitate learning**, not just solve problems. Alwa
 - **semgrep**: Static analysis tool
 
 ### Development Environment
-- **Python 3.11**: Main development language
+- **Python 3.13**: Main development language
 - **Flask**: Web framework for applications
 - **Docker**: Containerization platform
 - **VS Code**: Fully configured with extensions

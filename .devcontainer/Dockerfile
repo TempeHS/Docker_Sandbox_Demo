@@ -1,5 +1,6 @@
-# Builder stage: compiles httptap (needs a newer Go than Debian bookworm's apt package provides)
-FROM golang:1.27-bookworm AS httptap-builder
+# Builder stage: compiles httptap (needs a newer Go than Debian bookworm's apt package provides).
+# Go version floats; only the Debian release must match the final stage.
+FROM golang:bookworm AS httptap-builder
 RUN go install github.com/monasticacademy/httptap@v0.1.1
 
 FROM mcr.microsoft.com/devcontainers/python:3.13-bookworm

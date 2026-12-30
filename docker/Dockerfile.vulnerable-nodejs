@@ -1,5 +1,6 @@
 # Dockerfile for Vulnerable Node.js Application
-FROM node:18-slim
+# Node is pinned because the app's packages are deliberately held at old versions
+FROM node:26-slim
 
 # Set working directory
 WORKDIR /app
@@ -13,7 +14,7 @@ RUN apt-get update && apt-get install -y \
 COPY samples/vulnerable-nodejs-app/package*.json ./
 
 # Install Node.js dependencies
-RUN npm install --production
+RUN npm install --omit=dev
 
 # Copy application files
 COPY samples/vulnerable-nodejs-app/ .

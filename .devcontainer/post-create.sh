@@ -165,7 +165,7 @@ for attempt in 1 2 3; do
             echo "❌ All clone attempts failed. Creating placeholder structure..."
             mkdir -p "$UNSECURE_PWA_DIR"
             echo "# Placeholder - Failed to clone The_Unsecure_PWA repository" > "$UNSECURE_PWA_DIR/README.md"
-            echo "flask==2.3.3" > "$UNSECURE_PWA_DIR/requirements.txt"
+            echo "flask" > "$UNSECURE_PWA_DIR/requirements.txt"
             cat > "$UNSECURE_PWA_DIR/main.py" << 'EOF'
 from flask import Flask
 app = Flask(__name__)

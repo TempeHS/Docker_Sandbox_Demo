@@ -3,6 +3,8 @@
 # Designed to build whatever state the student's upload is in: missing or
 # broken requirements.txt, files in a sub-folder or zip, committed virtualenvs,
 # and so on. Problems are fixed where possible and reported at start-up.
+# Held at 3.11 (supported until October 2027): students often pin older packages
+# that have no pre-built wheels for newer Python versions
 FROM python:3.11-slim
 
 # Set working directory

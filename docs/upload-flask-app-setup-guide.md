@@ -91,8 +91,9 @@ and the start-up report tells you what to change.
 
 ### `requirements.txt`
 
-- Include Flask with a pinned version, e.g. `Flask==2.3.3`
-- Add every other package your code imports, with specific versions
+- Include `Flask`. Leave the version off to get the current release
+- Add every other package your code imports. Only pin a version (e.g.
+  `Flask==3.1.3`) if your app needs that exact one
 - Save it as plain UTF-8. (`pip freeze > requirements.txt` in Windows
   PowerShell saves UTF-16; the sandbox converts it, but other tools may not)
 

@@ -77,7 +77,7 @@ Secure_Architecture_Sandbox_Testing_Environment/
 - **Version pinning policy**: binary/release-based tools (`gobuster`,
   `nikto`, `whatweb`, `httptap`) are pinned to a specific tag, never
   `@latest`/`master`, for reproducibility. Current pinned versions (checked
-  2026-08-11 via the GitHub releases API):
+  2026-12-30 via the GitHub releases API):
   - `gobuster` — `v3.8.2`
   - `nikto` — `2.6.1`
   - `whatweb` — `v0.6.4`
@@ -87,6 +87,16 @@ Secure_Architecture_Sandbox_Testing_Environment/
   querying `https://api.github.com/repos/<owner>/<repo>/releases/latest`
   for each tool, smoke-testing the candidate version, then updating the
   version strings in `.devcontainer/Dockerfile` and this table together.
+- **Python packages and base images**: leave versions off unless there is a
+  reason to hold one. Current exceptions:
+  - `samples/vulnerable-flask-app/requirements.txt` and
+    `samples/vulnerable-nodejs-app/package.json` are deliberately outdated so
+    Safety and `npm audit` have findings. Do not update them. Their base images
+    (`python:3.14-slim`, `node:26-slim`) are pinned to match.
+  - `docker/Dockerfile.student-uploads` stays on Python 3.11 so older packages
+    pinned by students still install. Review before October 2027.
+  - The dev container and sandbox use Python 3.13, and the dev container stays
+    on Debian bookworm because its apt packages depend on that release.
 - **Runtime dependencies for baked-in tools**: `nikto` needs the
   `libxml-writer-perl` apt package; `whatweb` needs `ruby` (apt) plus the
   `addressable` gem (`gem install addressable`). Verified by building the

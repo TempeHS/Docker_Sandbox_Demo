@@ -67,7 +67,7 @@ This Node.js application demonstrates common web application security vulnerabil
 ## Installation & Setup
 
 ### Prerequisites
-- Node.js (v14 or higher)
+- Node.js (v22 or higher)
 - npm package manager
 
 ### Installation

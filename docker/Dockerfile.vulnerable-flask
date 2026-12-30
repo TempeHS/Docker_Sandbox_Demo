@@ -1,5 +1,6 @@
 # Dockerfile for Vulnerable Flask Application
-FROM python:3.11-slim
+# Python is pinned because the app's packages are deliberately held at old versions
+FROM python:3.14-slim
 
 # Set working directory
 WORKDIR /app
